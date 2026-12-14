@@ -33,3 +33,8 @@ storage/
 
 # Logs
 *.log
+
+# TypeScript incremental/build metadata
+*.tsbuildinfo
+apps/web/vite.config.js
+apps/web/vite.config.d.ts

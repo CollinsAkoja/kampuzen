@@ -1,0 +1,13 @@
+{
+  "name": "kampuzen",
+  "private": true,
+  "version": "0.1.0",
+  "description": "KAMPUZEN university communication and campus collaboration platform",
+  "packageManager": "pnpm@11.25.0",
+  "scripts": {
+    "dev:web": "pnpm --filter @kampuzen/web dev",
+    "build:web": "pnpm --filter @kampuzen/web build",
+    "test:web": "pnpm --filter @kampuzen/web test",
+    "typecheck:web": "pnpm --filter @kampuzen/web typecheck"
+  }
+}
