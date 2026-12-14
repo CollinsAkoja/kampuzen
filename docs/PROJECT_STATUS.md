@@ -9,24 +9,40 @@ Phase 0 — product, architecture, repository, and production planning.
 ## Completed in this repository
 
 - Public GitHub repository initialized.
-- Initial README and repository layout created.
+- Root pnpm workspace with `apps/*` and `packages/*` members.
+- React, TypeScript, Vite, and PWA web shell in `apps/web`.
+- FastAPI application with `GET /api/v1/health` in `backend/app`.
+- Vitest and Pytest coverage for the shell and the health contract.
+- GitHub Actions CI for type checks, tests, and the production build.
+- System architecture and Phase 0 roadmap documents under `docs/`.
 - Product brief and handoff preserved under `docs/`.
-- Release 0 scope documented as a web/PWA-first vertical slice.
 - Production-readiness boundary recorded: no real student data yet.
+
+## Validation evidence
+
+The Phase 0 shell was verified locally before committing: strict TypeScript
+type check passed, Vitest passed, the Vite production build succeeded with
+the service worker and manifest emitted, Pytest passed, and a running
+Uvicorn instance returned `{"status":"ok","service":"kampuzen-api",...}`
+from `/api/v1/health`.
 
 ## Immediate next steps
 
-1. Choose the monorepo package manager and add the root workspace manifest.
-2. Initialize the React/TypeScript/Vite web client with a health-checkable shell.
-3. Add the FastAPI backend with versioned routing and a health endpoint.
-4. Define the first data model and tenant-boundary decisions.
-5. Add CI for formatting, linting, type checks, tests, dependency scanning, and secret scanning.
-6. Produce the first architecture, threat-model, and design-system documents.
-7. Implement the first vertical slice only after the architecture decisions are recorded.
+1. Add linting, formatting, dependency scanning, and secret scanning to CI.
+2. Add configuration loading and a documented environment contract to the API.
+3. Introduce PostgreSQL, SQLAlchemy, and Alembic with the first migrations.
+4. Model universities, campuses, users, private identities, public profiles, aliases, verification records, devices, sessions, and audit logs.
+5. Write tenant-isolation tests before any feature stores institution data.
+6. Produce the threat model and design-system documents.
+7. Implement the verified identity vertical slice only after those decisions are recorded.
 
 ## Not complete
 
-The repository is a foundation, not a production platform. Authentication, university verification, messaging, encryption, offline sync, moderation, deployment, monitoring, legal review, and security review remain to be designed and implemented.
+The repository is a foundation, not a production platform. There is no
+database, authentication, university verification, messaging, encryption,
+offline sync, moderation, deployment, monitoring, or legal review yet.
+The web shell is a single static page and the API exposes only a health
+endpoint.
 
 ## Working rule
 
