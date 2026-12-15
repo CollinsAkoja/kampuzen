@@ -16,6 +16,7 @@ Phase 0 — product, architecture, repository, and production planning.
 - GitHub Actions CI for type checks, tests, and the production build.
 - System architecture and Phase 0 roadmap documents under `docs/`.
 - Product brief and handoff preserved under `docs/`.
+- Password recovery, revocable sessions, device labels, account deletion, and audit events implemented behind tested API routes.
 - Production-readiness boundary recorded: no real student data yet.
 
 ## Validation evidence
@@ -29,12 +30,11 @@ from `/api/v1/health`.
 ## Immediate next steps
 
 1. Add linting, formatting, dependency scanning, and secret scanning to CI.
-2. Add configuration loading and a documented environment contract to the API.
-3. Introduce PostgreSQL, SQLAlchemy, and Alembic with the first migrations.
-4. Model universities, campuses, users, private identities, public profiles, aliases, verification records, devices, sessions, and audit logs.
-5. Write tenant-isolation tests before any feature stores institution data.
-6. Produce the threat model and design-system documents.
-7. Implement the verified identity vertical slice only after those decisions are recorded.
+2. Add account-security UI for active sessions, device revocation, recovery, deletion, and audit-aware notices.
+3. Replace SQLite development defaults with a documented PostgreSQL local profile while keeping isolated tests fast.
+4. Write tenant-isolation tests against the database layer before feature breadth expands.
+5. Produce the threat model and design-system documents.
+6. Begin message requests and one-to-one messaging only after the identity controls are usable in the client.
 
 ## Not complete
 

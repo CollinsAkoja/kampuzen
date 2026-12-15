@@ -18,12 +18,33 @@ class RegisterRequest(BaseModel):
 class LoginRequest(BaseModel):
     email: EmailStr
     password: str
+    device_name: str = Field(default="Web browser", min_length=2, max_length=120)
 
 
 class TokenResponse(BaseModel):
     access_token: str
     token_type: str = "bearer"
     expires_at: datetime
+
+
+class SessionOut(BaseModel):
+    id: str
+    device_name: str
+    expires_at: datetime
+    revoked_at: datetime | None
+
+
+class PasswordResetRequest(BaseModel):
+    email: EmailStr
+
+
+class PasswordResetConfirm(BaseModel):
+    token: str = Field(min_length=20, max_length=200)
+    new_password: str = Field(min_length=10, max_length=128)
+
+
+class AccountDeleteRequest(BaseModel):
+    password: str
 
 
 class UniversityOut(BaseModel):
