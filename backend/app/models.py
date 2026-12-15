@@ -22,6 +22,7 @@ class University(Base):
     id: Mapped[str] = mapped_column(String(36), primary_key=True, default=new_id)
     name: Mapped[str] = mapped_column(String(160), nullable=False)
     slug: Mapped[str] = mapped_column(String(80), nullable=False, unique=True, index=True)
+    email_domain: Mapped[Optional[str]] = mapped_column(String(160))
     created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=utc_now, nullable=False)
 
     campuses: Mapped[list["Campus"]] = relationship(back_populates="university", cascade="all, delete-orphan")
@@ -47,6 +48,7 @@ class User(Base):
     id: Mapped[str] = mapped_column(String(36), primary_key=True, default=new_id)
     university_id: Mapped[str] = mapped_column(ForeignKey("universities.id"), nullable=False, index=True)
     email: Mapped[str] = mapped_column(String(320), nullable=False, unique=True, index=True)
+    password_hash: Mapped[Optional[str]] = mapped_column(String(255))
     status: Mapped[str] = mapped_column(String(32), default="pending_verification", nullable=False)
     created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=utc_now, nullable=False)
 
