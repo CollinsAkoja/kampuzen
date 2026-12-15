@@ -19,6 +19,7 @@ Phase 0 — product, architecture, repository, and production planning.
 - Password recovery, revocable sessions, device labels, account deletion, and audit events implemented behind tested API routes.
 - Account-security client experience now covers active device sessions, individual revocation, sign-out-all-sessions, privacy-aware recovery requests, current-password account deletion, and explicit deletion explanations.
 - Verification client rendering now distinguishes pending, approved, rejected, and resubmission-required records without inventing state transitions.
+- Message-request backend slice now supports same-university recipient lookup by active public alias, pending-request limits, duplicate prevention, inbox/sent listing, recipient-only accept/decline/block actions, and audit events.
 - Production-readiness boundary recorded: no real student data yet.
 
 ## Validation evidence
@@ -35,12 +36,13 @@ from `/api/v1/health`.
 2. Replace SQLite development defaults with a documented PostgreSQL local profile while keeping isolated tests fast.
 3. Write tenant-isolation tests against the database layer before feature breadth expands.
 4. Produce the threat model and design-system documents.
-5. Begin message requests and one-to-one messaging with permissions, request limits, blocking, reporting, and abuse controls before decorative chat UI.
+5. Add the message-request client flow, then implement one-to-one conversations with permissions, reporting, and abuse controls before decorative chat UI.
 
 ## Not complete
 
 The repository is a foundation, not a production platform. There is no
-production database, real university verification integration, messaging,
+production database, real university verification integration, one-to-one
+conversation messaging,
 encryption, offline sync, moderation workflow, deployment, monitoring, or
 legal review yet. The identity and account-security slices are functional in
 the local/API development boundary; recovery email delivery is intentionally

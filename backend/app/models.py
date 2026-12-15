@@ -160,3 +160,22 @@ class AuditLog(Base):
     target_type: Mapped[str] = mapped_column(String(80), nullable=False)
     target_id: Mapped[Optional[str]] = mapped_column(String(36))
     created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=utc_now, nullable=False)
+
+
+class MessageRequest(Base):
+    __tablename__ = "message_requests"
+    __table_args__ = (
+        Index("ix_message_requests_recipient_status", "recipient_user_id", "status"),
+        Index("ix_message_requests_sender_status", "sender_user_id", "status"),
+    )
+
+    id: Mapped[str] = mapped_column(String(36), primary_key=True, default=new_id)
+    sender_user_id: Mapped[str] = mapped_column(ForeignKey("users.id", ondelete="CASCADE"), nullable=False)
+    recipient_user_id: Mapped[str] = mapped_column(ForeignKey("users.id", ondelete="CASCADE"), nullable=False)
+    body: Mapped[str] = mapped_column(String(500), nullable=False)
+    status: Mapped[str] = mapped_column(String(24), default="pending", nullable=False)
+    created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=utc_now, nullable=False)
+    responded_at: Mapped[Optional[datetime]] = mapped_column(DateTime(timezone=True))
+
+    sender: Mapped[User] = relationship(foreign_keys=[sender_user_id])
+    recipient: Mapped[User] = relationship(foreign_keys=[recipient_user_id])

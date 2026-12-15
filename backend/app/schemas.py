@@ -104,3 +104,35 @@ class PublicProfileOut(BaseModel):
     visibility_mode: str
     university_slug: str
     created_at: datetime
+
+
+class MessageRequestCreate(BaseModel):
+    recipient_handle: str = Field(min_length=3, max_length=40)
+    body: str = Field(min_length=1, max_length=500)
+
+    @field_validator("recipient_handle")
+    @classmethod
+    def normalize_recipient_handle(cls, value: str) -> str:
+        return value.strip().lower()
+
+    @field_validator("body")
+    @classmethod
+    def normalize_body(cls, value: str) -> str:
+        body = value.strip()
+        if not body:
+            raise ValueError("message request body cannot be empty")
+        return body
+
+
+class MessageRequestAction(BaseModel):
+    action: Literal["accept", "decline", "block"]
+
+
+class MessageRequestOut(BaseModel):
+    id: str
+    sender_handle: str
+    recipient_handle: str
+    body: str
+    status: str
+    created_at: datetime
+    responded_at: datetime | None

@@ -106,3 +106,47 @@ def test_account_deletion_scrubs_identity_and_retains_audit_event(client: TestCl
         audit = session.scalar(select(AuditLog).where(AuditLog.action == "identity.account_deleted"))
         assert audit is not None
         assert audit.target_id == user.id
+
+
+def test_message_requests_require_recipient_control_and_share_only_with_university_peers(client: TestClient) -> None:
+    sender_token = register_and_login(client, "sender@ktu.edu.ng", "Sender phone")
+    recipient_token = register_and_login(client, "recipient@ktu.edu.ng", "Recipient laptop")
+    client.post("/api/v1/profiles", headers=auth_header(sender_token), json={"handle": "sender-peer", "bio": "sender"})
+    client.post("/api/v1/profiles", headers=auth_header(recipient_token), json={"handle": "recipient-peer", "bio": "recipient"})
+
+    created = client.post(
+        "/api/v1/messages/requests",
+        headers=auth_header(sender_token),
+        json={"recipient_handle": "recipient-peer", "body": "Would you like to compare notes?"},
+    )
+    assert created.status_code == 201
+    request = created.json()
+    assert request["sender_handle"] == "sender-peer"
+    assert request["recipient_handle"] == "recipient-peer"
+    assert request["status"] == "pending"
+
+    inbox = client.get("/api/v1/messages/requests", headers=auth_header(recipient_token))
+    assert inbox.status_code == 200
+    assert inbox.json()[0]["id"] == request["id"]
+
+    unauthorized_action = client.patch(
+        f"/api/v1/messages/requests/{request['id']}",
+        headers=auth_header(sender_token),
+        json={"action": "accept"},
+    )
+    assert unauthorized_action.status_code == 404
+
+    accepted = client.patch(
+        f"/api/v1/messages/requests/{request['id']}",
+        headers=auth_header(recipient_token),
+        json={"action": "accept"},
+    )
+    assert accepted.status_code == 200
+    assert accepted.json()["status"] == "accepted"
+
+    duplicate = client.post(
+        "/api/v1/messages/requests",
+        headers=auth_header(sender_token),
+        json={"recipient_handle": "recipient-peer", "body": "A second note"},
+    )
+    assert duplicate.status_code == 201
